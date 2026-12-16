@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+                <h2>AI Assistant</h2>
+                <button id="newChatButton">
+                    + New Chat
+                </button>
+            </div>
+
+            <div class="history-section">
+                <h3>Chat History</h3>
+                <div id="chatHistoryList"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                Local AI Assistant
+            </div>
+
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="container">
+
+            <header>
+                <button id="menuButton" aria-label="Toggle sidebar">
+                    ☰
+                </button>
+
+                <div class="header-title">
+                    <h1>AI Assistant</h1>
+                    <p>Powered by Ollama and Qwen2.5 7B</p>
+                </div>
+            </header>
+
+            <div id="chatBox">
+                <div class="bot-message">
+                    Hello! How can I help you today?
+                </div>
+            </div>
+
+            
+<div class="stop-area">
+    <button id="stopButton" type="button" hidden>
+        ■ Stop generating
+    </button>
+</div>
+
+<div class="input-area">
+
+                <input
+                    type="text"
+                    id="prompt"
+                    placeholder="Ask anything..."
+                    autocomplete="off"
+                    aria-label="Your message"
+                >
+
+                <button id="sendButton">
+                    Send
+                </button>
+
+            </div>
+
+            <footer>
+                AI Assistant | MongoDB | Ollama
+            </footer>
+
+        </main>
+
+    </div>
+
+    
+<!-- Markdown formatting -->
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+
+<!-- Safe HTML sanitization -->
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.7/dist/purify.min.js"></script>
+
+<!-- Code highlighting -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
+
+<!-- Main JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>

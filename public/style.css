@@ -1,0 +1,417 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #212121;
+    color: #ececec;
+}
+
+.app-layout {
+    display: flex;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: #171717;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    border-right: 1px solid #333;
+}
+
+.sidebar-header h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+#newChatButton {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 15px;
+}
+
+#newChatButton:hover {
+    background: #303030;
+}
+
+.history-section {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 25px;
+}
+
+.history-section h3 {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.history-item {
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 7px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.history-item:hover,
+.history-item.active {
+    background: #303030;
+}
+
+.sidebar-footer {
+    padding: 15px 0;
+    font-size: 13px;
+    color: #aaa;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #4ade80;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+/* Main chat area */
+
+.container {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #212121;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    padding: 18px;
+    border-bottom: 1px solid #383838;
+}
+
+.header-title {
+    flex: 1;
+    text-align: center;
+}
+
+header h1 {
+    color: #4ade80;
+    font-size: 24px;
+}
+
+header p {
+    color: #aaa;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+#menuButton {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* Chat messages */
+
+#chatBox {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px;
+}
+
+.user-message,
+.bot-message {
+    max-width: 85%;
+    padding: 16px 20px;
+    border-radius: 16px;
+    line-height: 1.7;
+    font-size: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user-message {
+    background: #303030;
+    align-self: flex-end;
+}
+
+.bot-message {
+    background: #292929;
+    align-self: flex-start;
+}
+
+/* Input area */
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+#prompt {
+    flex: 1;
+    min-width: 0;
+    padding: 17px;
+    background: #303030;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 15px;
+    font-size: 16px;
+    outline: none;
+}
+
+#prompt:focus {
+    border-color: #aaa;
+}
+
+#sendButton {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    background: #ececec;
+    color: #171717;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#sendButton:hover {
+    background: #ccc;
+}
+
+#sendButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    color: #999;
+    font-size: 12px;
+}
+
+/* Sidebar toggle */
+
+.sidebar.hidden {
+    display: none;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    #chatBox {
+        padding: 15px;
+    }
+
+    .user-message,
+    .bot-message {
+        max-width: 95%;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+}
+
+
+/* Stop generating button */
+
+.stop-area {
+    text-align: center;
+    padding: 5px;
+}
+
+#stopButton {
+    background: #303030;
+    color: white;
+    border: 1px solid #777;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#stopButton:hover {
+    background: #454545;
+}
+
+#stopButton[hidden] {
+    display: none;
+}
+
+
+/* Markdown formatting */
+
+.bot-message {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.bot-message h1,
+.bot-message h2,
+.bot-message h3 {
+    margin: 18px 0 12px;
+    line-height: 1.4;
+}
+
+.bot-message p {
+    margin: 10px 0;
+}
+
+.bot-message ul,
+.bot-message ol {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+.bot-message li {
+    margin: 6px 0;
+}
+
+.bot-message pre {
+    background: #111111;
+    border: 1px solid #444;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.bot-message code {
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+.bot-message :not(pre) > code {
+    background: #404040;
+    padding: 3px 6px;
+    border-radius: 4px;
+    color: #a5d6ff;
+}
+
+.bot-message pre code {
+    padding: 0;
+    background: transparent;
+}
+
+.bot-message table {
+    display: block;
+    border-collapse: collapse;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+.bot-message th,
+.bot-message td {
+    border: 1px solid #555;
+    padding: 10px;
+    text-align: left;
+}
+
+.bot-message th {
+    background: #383838;
+}
+
+.bot-message blockquote {
+    border-left: 4px solid #4ade80;
+    padding-left: 12px;
+    margin: 12px 0;
+    color: #cccccc;
+}
+
+.bot-message a {
+    color: #93c5fd;
+}
+
+
+/* Copy response and code buttons */
+
+.copy-button {
+    background: transparent;
+    color: #bbbbbb;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.copy-button:hover {
+    background: #404040;
+    color: white;
+}
+
+.code-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    background: #181818;
+    padding: 8px;
+    border-radius: 8px 8px 0 0;
+}
+
+.code-toolbar + pre {
+    margin-top: 0;
+    border-radius: 0 0 8px 8px;
+}
+
+.response-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Hide response actions during generation */
+
+body:has(#sendButton:disabled) .response-actions {
+    display: none;
+}
+
+body:has(#sendButton:disabled) .code-toolbar {
+    display: none;
+}
+
+
+
+

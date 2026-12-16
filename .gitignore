@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Database backups
+database_backup/
+*.bson
+*.dump
+
+# Old project backups
+*backup*
+/index.js
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+temp/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+Thumbs.db
+.DS_Store

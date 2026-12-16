@@ -167,3 +167,9 @@ Visit http://localhost:3000 in your browser.
 ## Project Status
 
 Functional local development prototype intended for learning and portfolio demonstration. Production deployment and authentication are future enhancements.
+
+## Project Screenshot
+
+### AI Assistant Interface
+
+![AI Assistant Interface](./ai-assistant-interface.png)
